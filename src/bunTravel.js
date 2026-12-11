@@ -1,5 +1,10 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { cssScroll, setRules, pageTop, range } from './cssScroll.js';
+
+// how far each bun rides above its seat on the way in (--lift) and sinks once landed (--seat): same values as main.css
+const LIFT = { 'milk-bun': 38, 'salt-bread-anko-butter': 28, 'nori-bun': 28, 'chocolate-salt-roll': 28, croissant: 30, 'pain-au-chocolat': 31, 'sausage-cheese-bun': 31 };
+const SEAT = { croissant: 4 };
 
 /**
  * Hero → box. `.travel` lives inside the hero's bun slot (in normal page flow, not fixed).
@@ -35,7 +40,7 @@ export function initBunTravel(reduce) {
     return;
   }
 
-  const tl = gsap.timeline({ defaults: { ease: 'none' } })
+  const tl = cssScroll ? null : gsap.timeline({ defaults: { ease: 'none' } })
     .to(travel, { ...landed, duration: 1 }, 0)
     .set(travel, { zIndex: 7 }, 0.01) // in flight it passes in front of the box, so no part of it is hidden on the way
     // the floor shadow belongs to the hero: it fades as the bun crosses the hero's edge, the bun flies on without it
@@ -72,12 +77,56 @@ export function initBunTravel(reduce) {
     .set(travel, { zIndex: 5 })
     .to(bun, { '--drop': 1, duration: 0.16, ease: 'power2.in' });
   let last = 0;
-  tl.eventCallback('onUpdate', () => {
-    const p = tl.progress();
+  const checkPlop = (p) => {
     if (p >= 0.97 && last < 0.97) { plop.eventCallback('onComplete', () => land.restart()); plop.restart(); }
     else if (p < 0.97 && last >= 0.97) { land.progress(1); plop.eventCallback('onComplete', null); plop.reverse(); }
     last = p;
-  });
+  };
+
+  if (cssScroll) {
+    // The trip as CSS scroll-driven keyframes (see cssScroll.js): the browser moves the bun with the scroll, so it no
+    // longer trails behind the finger on iPhone. Same timing as the GSAP timeline below, as fractions of the trip E.
+    document.documentElement.classList.add('css-scroll');
+    let E = 1;
+    const write = () => {
+      const x = offset('x'), y = offset('y'), sc = offset('scale');
+      E = Math.max(1, pageTop(to) + to.offsetHeight / 2 - innerHeight * 0.68); // ends when the slot's centre is at 68% of the screen
+      const boxTop = pageTop(boxEl);
+      const sine = 'cubic-bezier(.37, 0, .63, 1)';
+      let css = `@keyframes bt-move { from { translate: 0 0; scale: 1; } to { translate: ${x.toFixed(1)}px ${y.toFixed(1)}px; scale: ${sc.toFixed(4)}; } }
+@keyframes bt-tilt { 0% { transform: rotate(0deg); animation-timing-function: ${sine}; } 55% { transform: rotate(7deg); } 60% { transform: rotate(7deg); animation-timing-function: ${sine}; } 90%, 100% { transform: rotate(0deg); } }
+.css-scroll .travel { animation: bt-move linear both, bt-tilt linear both; animation-timeline: scroll(root), scroll(root); animation-range: 0px ${Math.round(E)}px; }
+@keyframes bt-shade { from { opacity: 1; } to { opacity: 0; } }
+.css-scroll .bun > :not(.bun__clean) { animation: bt-shade linear both; ${range(E * 0.08, E * 0.3)} }
+@keyframes bt-controls { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+.css-scroll :is(.hero__controls, .hero__arrow) { animation: bt-controls linear both; ${range(0, E * 0.12)} }
+@keyframes bt-box { from { opacity: 0; } to { opacity: 1; } }
+.css-scroll .box img { animation: bt-box linear both; ${range(boxTop - innerHeight, boxTop - innerHeight * 0.65)} }
+`;
+      // rides --lift above its seat from 35% to 80% of the trip, sinks --seat onto the paper from 85% to the end
+      Object.entries(LIFT).forEach(([slug, lift]) => {
+        const seat = SEAT[slug] || 0;
+        css += `@keyframes bt-rise-${slug} { 0%, 35% { translate: 0 0; animation-timing-function: ${sine}; } 80%, 85% { translate: 0 ${-lift}%; } 100% { translate: 0 ${seat - lift}%; } }
+.css-scroll .bun[data-slug="${slug}"] { animation: bt-rise-${slug} linear both; animation-timeline: scroll(root); animation-range: 0px ${Math.round(E)}px; }
+`;
+      });
+      setRules('bun', css);
+      onScroll();
+    };
+    // the few on/off moments of the trip (in front of the box while flying, the plop at the end): read from the scroll
+    // position; nothing moves here
+    const onScroll = () => {
+      const p = Math.min(1, Math.max(0, scrollY / E));
+      if (p < 0.97) travel.style.zIndex = p > 0.01 ? 7 : '';
+      checkPlop(p);
+    };
+    write();
+    ScrollTrigger.addEventListener('refresh', write);
+    addEventListener('scroll', onScroll, { passive: true });
+    return;
+  }
+
+  tl.eventCallback('onUpdate', () => checkPlop(tl.progress()));
 
   // the box fades in as its section arrives (and stays once the bun is in it)
   gsap.fromTo(boxEl, { '--box-in': 0 }, {

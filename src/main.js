@@ -14,6 +14,7 @@ import { initBake } from './bake.js';
 import { initHeroSnap } from './heroSnap.js';
 import { initMotionToggle } from './motion.js';
 import { preloadAll } from './preload.js';
+import { initOutlines } from './outlines.js';
 
 // loading screen up (main.css): no scrolling until every picture and clip is in
 document.documentElement.classList.add('is-preloading');
@@ -29,7 +30,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // iPhone and iPad (every browser there runs on Safari's engine): marks the page so main.css can drop effects Safari
 // draws slowly. Scrolling stays native: ScrollTrigger.normalizeScroll was tried here and made scrolling feel worse.
 const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (ios) document.documentElement.classList.add('is-ios');
+if (ios || location.search.includes('ios')) document.documentElement.classList.add('is-ios');
 
 initMotionToggle(reduce); // first: the others read whether motion is paused
 const hero = initHero(buns, reduce);
@@ -41,17 +42,21 @@ initRunners(reduce);
 initDoodles(reduce);
 initStickySocials();
 initSearch(lenis);
+initOutlines();
 initHeroSnap(lenis, reduce);
 
 // calm fade-up for text blocks and menu items: starts as soon as the block peeks in and is quick, so text is already
-// there by the time it is read, even on a fast phone flick. Opacity only (not autoAlpha's visibility: hidden), so links
-// and buttons in a block that hasn't faded in yet can still be reached with Tab and read by screen readers.
-gsap.utils.toArray('[data-fade]').forEach((el) => {
-  gsap.from(el, {
-    opacity: 0, y: reduce ? 0 : 16, duration: 0.45, ease: 'power2.out',
-    scrollTrigger: { trigger: el, start: 'top bottom', once: true },
-  });
-});
+// there by the time it is read, even on a fast phone flick. The browser runs it as a CSS transition (main.css,
+// .fade-ready / .is-in) once an IntersectionObserver sees the block, so no script runs per frame while scrolling.
+// Opacity only, never visibility: links in a block that hasn't faded in yet still work with Tab and screen readers.
+{
+  const root = document.documentElement;
+  root.classList.add('fade-ready');
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+  }));
+  document.querySelectorAll('[data-fade]').forEach((el) => seen.observe(el));
+}
 
 // close the loading screen once everything has loaded (see preload.js; at most 10 s), then re-measure the page
 lenis?.stop();
