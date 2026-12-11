@@ -18,8 +18,18 @@ gsap.registerPlugin(ScrollTrigger);
 // phones: the address bar hiding on the first scroll resizes the window; don't re-measure every trigger mid-scroll for it
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+
 // shortcut: read once at load; a user flipping the OS setting mid-visit needs a reload.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// iPhone and iPad: Safari scrolls the page at up to 120 fps but runs JavaScript animation at most 60 (30 in Low Power
+// Mode), so everything moved by script (runners, travelling bun, baking cards) trailed and jittered against the page.
+// normalizeScroll moves the page from the same clock as the animations, so they stay in step.
+const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios) {
+  document.documentElement.classList.add('is-ios');
+  if (!reduce) ScrollTrigger.normalizeScroll(true);
+}
 
 initMotionToggle(reduce); // first: the others read whether motion is paused
 const hero = initHero(buns, reduce);
