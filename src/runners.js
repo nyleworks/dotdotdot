@@ -24,7 +24,11 @@ export function initRunners(reduce) {
   const els = gsap.utils.toArray('.runner');
   if (!els.length) return;
   // their pictures (about 750 KB of animation strips) load once the page is up, so they never hold up the hero
-  const loadPictures = () => els.forEach((el) => { if (el.dataset.bg) el.style.backgroundImage = `url(${el.dataset.bg})`; });
+  // Phones get strips at 160 px a frame (-sm, made by scripts/runners-small.py) instead of 286: the runners are only about
+  // 55 px wide there, and the full strips (8,500 px wide) were slow for a phone to redraw from on every step.
+  const small = window.innerWidth < 768;
+  const pick = (src) => (small ? src.replace('.webp', '-sm.webp') : src);
+  const loadPictures = () => els.forEach((el) => { if (el.dataset.bg) el.style.backgroundImage = `url(${pick(el.dataset.bg)})`; });
   const later = () => (window.requestIdleCallback ? requestIdleCallback(loadPictures, { timeout: 2000 }) : setTimeout(loadPictures, 300));
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 

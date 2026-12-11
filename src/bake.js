@@ -29,6 +29,19 @@ export function initBake(reduce) {
     sync();
   }, { threshold: 0.2 });
   vids.forEach((v) => io.observe(v));
+  // start downloading every clip about a screen before the section arrives, so each one already has its first frame
+  // when it slides out. Without this, a clip only started loading as it came into view and showed black meanwhile.
+  const early = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    early.disconnect();
+    // iPhones mostly ignore preload, so each clip also plays for a moment (muted, so that's allowed) to get its first
+    // frame ready, then sync() pauses the ones that shouldn't be playing yet
+    vids.forEach((v) => {
+      v.preload = 'auto';
+      if (isStill()) v.load(); else v.play().then(sync, () => {});
+    });
+  }, { rootMargin: '150% 0px' });
+  early.observe(deck);
   addEventListener('motionchange', sync);
 
   if (reduce || rows.length < 2) return; // reduced motion: the rows just sit in their column
