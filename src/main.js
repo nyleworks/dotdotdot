@@ -13,6 +13,10 @@ import { initSearch } from './search.js';
 import { initBake } from './bake.js';
 import { initHeroSnap } from './heroSnap.js';
 import { initMotionToggle } from './motion.js';
+import { preloadAll } from './preload.js';
+
+// loading screen up (main.css): no scrolling until every picture and clip is in
+document.documentElement.classList.add('is-preloading');
 
 gsap.registerPlugin(ScrollTrigger);
 // phones: the address bar hiding on the first scroll resizes the window; don't re-measure every trigger mid-scroll for it
@@ -49,7 +53,16 @@ gsap.utils.toArray('[data-fade]').forEach((el) => {
   });
 });
 
-hero.ready.then(() => document.documentElement.classList.add('is-loaded'));
+// close the loading screen once everything has loaded (see preload.js; at most 10 s), then re-measure the page
+lenis?.stop();
+const bar = document.querySelector('.loader__bar');
+Promise.all([hero.ready, preloadAll((p) => bar?.style.setProperty('--p', p))]).then(() => {
+  const root = document.documentElement;
+  root.classList.remove('is-preloading');
+  root.classList.add('is-loaded');
+  lenis?.start();
+  ScrollTrigger.refresh();
+});
 // Re-measure every travel path when layout shifts without a window resize:
 // web fonts, lazy images, or a touch/mouse switch (arrows hide under `pointer: coarse`).
 // Waits until the layout has been still for 150 ms, so a burst of changes (several images arriving) re-measures once.

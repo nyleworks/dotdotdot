@@ -49,22 +49,30 @@ dl, dd { margin: 0; }
 }
 .btn:hover { background: var(--espresso); color: var(--bg); }
 
-/* ---------- loader (three dots) ---------- */
+/* ---------- loader (three dots + progress bar) ----------
+   Stays up until every picture, clip and font has loaded (src/preload.js), at most 10 s. */
 .loader {
   position: fixed; inset: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem;
   background: var(--bg);
   transition: opacity .5s, visibility .5s;
 }
-.loader span { width: 10px; height: 10px; border-radius: 50%; background: var(--espresso); animation: dot 1s infinite ease-in-out; }
-.loader span:nth-child(2) { animation-delay: .15s; }
-.loader span:nth-child(3) { animation-delay: .3s; }
+.loader__dots { display: flex; gap: .6rem; }
+.loader__dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--espresso); animation: dot 1s infinite ease-in-out; }
+.loader__dots span:nth-child(2) { animation-delay: .15s; }
+.loader__dots span:nth-child(3) { animation-delay: .3s; }
 @keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-6px); } }
+.loader__bar { width: min(10rem, 40vw); height: 3px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.loader__bar span { display: block; height: 100%; background: var(--espresso); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .3s ease-out; }
 .is-loaded .loader { opacity: 0; visibility: hidden; }
-/* safety net: if the script never arrives or fails, the dots clear by themselves after 3 s and the page shows as plain HTML */
-.loader { animation: loader-out .5s 3s forwards; }
-@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 .is-loaded .loader span { animation: none; } /* hidden dots would otherwise keep animating for the whole visit */
+/* no scrolling underneath while it loads */
+.is-preloading, .is-preloading body { overflow: hidden; }
+/* safety net: if the script never arrives or fails, the dots clear by themselves after 3 s and the page shows as plain
+   HTML. Once the script runs it marks the page .is-preloading, which switches this off until loading finishes. */
+.loader { animation: loader-out .5s 3s forwards; }
+.is-preloading .loader { animation: none; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 
 /* ---------- logo (header + footer) ----------
    The shop's hand-drawn logo (reference/logo-original.png), used as a mask so it takes the link's colour:
@@ -686,7 +694,7 @@ address { font-style: normal; margin: 1.5rem 0; }
 .footer__copy { font-size: .8rem; opacity: .65; margin-top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__leaves, .loader span { animation: none; }
+  .hero__leaves, .loader__dots span { animation: none; }
 }
 
 /* ---------- pause motion (src/motion.js) ----------

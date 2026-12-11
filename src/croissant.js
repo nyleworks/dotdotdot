@@ -21,7 +21,7 @@ export function croissantMarkup(alt) {
 }
 
 let sheets; // shared between renders: load the sequence once
-const loadSheets = () => (sheets ??= Array.from({ length: SEQ.sheets }, (_, k) => {
+export const loadSheets = () => (sheets ??= Array.from({ length: SEQ.sheets }, (_, k) => {
   const img = new Image();
   img.src = `${DIR}seq-${k}.webp`;
   return img.decode().then(() => img);
