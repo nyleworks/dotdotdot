@@ -15,6 +15,8 @@ import { initHeroSnap } from './heroSnap.js';
 import { initMotionToggle } from './motion.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// phones: the address bar hiding on the first scroll resizes the window; don't re-measure every trigger mid-scroll for it
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // shortcut: read once at load; a user flipping the OS setting mid-visit needs a reload.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,11 +33,12 @@ initStickySocials();
 initSearch(lenis);
 initHeroSnap(lenis, reduce);
 
-// calm fade-up for text blocks and menu items
+// calm fade-up for text blocks and menu items: starts as soon as the block peeks in and is quick, so text is already
+// there by the time it is read, even on a fast phone flick
 gsap.utils.toArray('[data-fade]').forEach((el) => {
   gsap.from(el, {
-    autoAlpha: 0, y: reduce ? 0 : 24, duration: 0.8, ease: 'power2.out',
-    scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    autoAlpha: 0, y: reduce ? 0 : 16, duration: 0.45, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top bottom', once: true },
   });
 });
 
