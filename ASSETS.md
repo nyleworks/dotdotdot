@@ -1,58 +1,54 @@
-# Swapping in real assets
+# Pictures, clips and how they were made
 
-Buns, box and cup are cut-outs of real photos (AVIF in `public/assets/`, originals in `reference/`). Replace a file with one of the
-**same name and canvas** and it just works. If you change format or size, update the paths/`width`/`height` in `src/data/buns.js` (buns)
-or `index.html` (box, cup, menu, first hero bun).
-
-Use **transparent AVIF** (or WebP/PNG/SVG). Export at **2× display size** and keep each image under ~150 KB.
+Everything shipped lives in `public/assets/`. Originals live in `reference/` (kept out of git). Pictures are **WebP**
+(transparent where needed). Replace a file with one of the **same name and canvas** and it just works. If you change
+the size, update `width`/`height` in `index.html` or `src/data/buns.js`.
 
 ## Buns: `public/assets/buns/<slug>/`
 
 ```
-whole.avif             the bun, cut out on a transparent 5:4 canvas (hero, box, menu)
+whole.webp          the bun with its floor shadow, on a transparent 960×768 (5:4) canvas (hero, menu)
+clean.webp          the same bun without the shadow (shown once it leaves the hero, and in the box)
+*-480 / *-720.webp  smaller copies for srcset (phones)
+whole-240.webp      menu thumbnail (shown about 80 px wide)
 ```
 
-**From a photo (the way the current 7 were made):** shoot or export the bun on a plain background, put the original in
-`reference/buns-original/`, then on a Mac run:
+The croissant uses `stage-1.webp` in place of `whole.webp`, plus `open.webp` and `seq-0..2.webp` for "see inside"
+(`scripts/croissant-video.py`, `scripts/croissant-defringe.py`).
 
-```bash
-swift scripts/cutout.swift reference/buns-original/1-milk-bun.jpg public/assets/buns/milk-bun/whole.avif
-```
+**New or changed bun:**
+1. Cut it out on a Mac: `swift scripts/cutout.swift reference/buns-original/<photo>.jpg public/assets/buns/<slug>/whole.avif`,
+   then save it as WebP (the site uses `whole.webp`). `scripts/bun-recut.py` re-cuts at full photo resolution.
+2. Make the shadow-free copy: `python3 scripts/bun-clean.py`.
+3. Make the smaller copies: `python3 scripts/bun-sizes.py` (240 / 480 / 720).
+4. Add a line in `src/data/buns.js` (slug, panel colour, name, description, price) and a menu `<li>` in `index.html`.
+5. If it rides too low over the box's front wall: `python3 scripts/bun-lift.py` gives its `--lift` for `main.css`.
 
-It lifts the bun off the background (macOS Vision), centres it on a 960×768 transparent canvas, adds a soft shadow underneath
-and saves AVIF (~50 KB). Same canvas and placement for every bun, so they all sit at the same height in the hero.
+The first bun in `buns.js` is also written into `index.html` (hero `.bun` block + two `preload` links). Update both if you reorder.
 
-- New bun? Make its `whole.avif`, add a line in `src/data/buns.js` (slug, panel colour, name, description, price), add a menu `<li>` in `index.html`.
-- First bun in `buns.js` is also hard-coded in `index.html` (hero `.bun` block + the `preload` link) for a fast first paint. Update both if you reorder.
+## Box: `public/assets/box/`
 
-## Box + cup: made from `reference/packaging-original/` with one command (Mac)
+`box-back.webp` (the whole box) and `box-front.webp` (the front walls, drawn again over the bun), both 880×968,
+made by `python3 scripts/box-cut.py` from `reference/packaging-original/box-3q-right.jpg`.
+Where the bun sits inside: `.box__slot` in `src/styles/main.css`.
+The `.avif` files in this folder are from an older front-on box and are not used.
 
-```bash
-swift scripts/packaging.swift
-```
+## Other pictures
 
-**Box** (`public/assets/box/`, front-on photo `box-front.jpg`, all three layers on the same 880×993 canvas):
+| File | What | Made by |
+|---|---|---|
+| `baking/*.mp4` + `.jpg` | the 4 "before sunrise" clips and their posters | the shop's baking clips |
+| `runners/runner-N*.webp` | 3 background runners: still, run strip, phone strip (`-sm`) | `scripts/runners*.py`, `scripts/runners-small.py` |
+| `stickers/*.webp` | the 4 rocking stickers under bites and drinks | `scripts/sticker-cut.py` |
+| `doodles/beans.png`, `hearts.png` | doodles on the card corners | `scripts/doodle-cut.py` |
+| `logo*.png` | logo, and its word + three o's for the hopping logo | `scripts/logo-split.py` |
+| `shop.png` | shop drawing in the footer (used as a mask) | `scripts/shop-drawing.py` |
+| `grid.svg` | wavy white gridlines on the page background | hand-made |
+| `leaves.webp` | soft leaf shadow in the hero (shown at 8% opacity) | pre-drawn blur, so the browser doesn't run an SVG blur |
+| `../og-image.jpg` | 1200×630 share image | screenshot of the hero |
+| `../favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | icons | from `favicon.svg` |
 
-```
-box-lid.avif    the open lid above the hinge (flaps on catch)
-box-back.avif   inside + side flaps (behind the bun)
-box-front.avif  the front wall from its top edge down (in front of the bun, hides its base)
-```
+## Not used any more
 
-The split lines (`hinge`, `wallTop`, lid edges) are fractions measured on this exact photo, at the top of the script.
-New photo → re-measure them. Where the bun sits inside: `.box__slot` in `src/styles/main.css` (`left`, `width`, `top`).
-The other box angles in `reference/` are not used.
-
-**Cup** (`public/assets/cup/cup-body.avif` + `cup-lid.avif`, both 600×881, layered). Motion follows the reference video:
-it falls over to the right, the lid pops off and lands beside it, coffee splashes out of the open mouth and pools.
-The body's open mouth is drawn by the script (hidden under the lid until it pops). With a different cup photo, line up:
-- fall angle and pivot: `ANGLE` / `TIP` in `src/cup.js`; where the lid lands: `LANDED_LID`
-- splash origin (the fallen cup's mouth): `.spill { left; top }` in `src/styles/main.css` (in `cqw` = % of the cup's width)
-- puddle size and spot: `.puddle` in `main.css`; its shape is an inline SVG in `index.html` (redraw freely, keep it flat and wide)
-
-## Other
-
-- `public/assets/leaves.svg`: soft leaf shadow in the hero (shown at 10% opacity).
-- `public/favicon.svg`: tab icon.
-- `reference/theme.jpg`: the coffee-bag photo used as the design reference (not shipped on the site).
-- Social share image: none yet. For nice link previews add a 1200×630 JPG to `public/` and an `<meta property="og:image" content="https://your-domain/og.jpg">` in `index.html`.
+The coffee cup, coffee spill and footer video were removed from the site. `scripts/cup-cut.py`, `scripts/packaging.swift`
+(cup part) and `scripts/footer-video.py` are kept only for reference.
