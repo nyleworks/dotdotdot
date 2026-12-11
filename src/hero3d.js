@@ -1,4 +1,6 @@
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { cssScroll, setRules, pageTop } from './cssScroll.js';
 
 /**
  * Hero 2.5D: the card floats in front of the page. On fine pointers it tilts towards the cursor, with the bun on a
@@ -12,6 +14,20 @@ export function initHero3d(reduce) {
   const slot = hero.querySelector('.bun-slot');
   if (reduce) return;
 
+  const fine = matchMedia('(pointer: fine)').matches;
+  if (cssScroll && !fine) {
+    // touch screens (no pointer tilt): the tip-back as a CSS scroll-driven animation, moved by the browser together
+    // with the scroll instead of by script each frame (see cssScroll.js)
+    const write = () => {
+      const top = pageTop(hero);
+      setRules('hero', `@keyframes hero-tip { from { transform: perspective(1500px) rotateX(0deg) scale(1); } to { transform: perspective(1500px) rotateX(9deg) scale(.95); } }
+.hero__panel { animation: hero-tip linear both; animation-timeline: scroll(root); animation-range: ${Math.round(top)}px ${Math.round(top + hero.offsetHeight)}px; }`);
+    };
+    write();
+    ScrollTrigger.addEventListener('refresh', write);
+    return;
+  }
+
   // scroll: tips back as the hero scrolls away. --s goes on the card itself and is registered as not inherited
   // (main.css), so each scroll step restyles one element instead of everything inside the hero.
   gsap.fromTo(hero.querySelector('.hero__panel'), { '--s': 0 }, {
@@ -19,7 +35,7 @@ export function initHero3d(reduce) {
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
   });
 
-  if (!matchMedia('(pointer: fine)').matches) return;
+  if (!fine) return;
   const p = { x: 0, y: 0 };
   const apply = () => {
     hero.style.setProperty('--px', p.x.toFixed(4));
