@@ -52,6 +52,11 @@
   </script>
 
   <noscript><style>.loader{display:none}</style></noscript>
+  <!-- the logo pieces first: the loading screen shows them -->
+  <link rel="preload" as="image" type="image/png" href="assets/logo-word.png">
+  <link rel="preload" as="image" type="image/png" href="assets/logo-o1.png">
+  <link rel="preload" as="image" type="image/png" href="assets/logo-o2.png">
+  <link rel="preload" as="image" type="image/png" href="assets/logo-o3.png">
   <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/clean.webp" imagesrcset="assets/buns/milk-bun/clean-480.webp 480w, assets/buns/milk-bun/clean-720.webp 720w, assets/buns/milk-bun/clean.webp 960w" imagesizes="(min-width: 768px) 480px, 75vw" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/whole.webp" imagesrcset="assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole-720.webp 720w, assets/buns/milk-bun/whole.webp 960w" imagesizes="(min-width: 768px) 480px, 75vw" fetchpriority="high">
   <script type="module" src="/src/main.js"></script>
@@ -63,7 +68,7 @@
     <filter id="wobble-b" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="wobble-c" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
   </svg>
-  <div class="loader" aria-hidden="true"><div class="loader__dots"><span></span><span></span><span></span></div><div class="loader__bar"><span></span></div></div>
+  <div class="loader" aria-hidden="true"><span class="logo-hop loader__logo"><span class="logo-hop__word"></span><span class="logo-hop__o"></span><span class="logo-hop__o"></span><span class="logo-hop__o"></span></span><div class="loader__bar"><span></span></div></div>
   <a class="skip" href="#menu">skip to menu</a>
 
   <!-- background: yellow paper with wavy white gridlines, three runners who move with the scroll (src/runners.js) -->
