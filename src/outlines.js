@@ -36,6 +36,9 @@ export function initOutlines() {
     if (sizes.get(el) === key) return;
     sizes.set(el, key);
 
+    // read the real line colour: once .has-outline is on, CSS makes the border transparent,
+    // so a redraw (after fonts or layout change the size) would otherwise trace an invisible line
+    el.classList.remove('has-outline');
     const cs = getComputedStyle(el, '::after');
     const line = parseFloat(cs.borderTopWidth) || 2.5;
     const color = cs.borderTopColor;
