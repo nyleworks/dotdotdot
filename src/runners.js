@@ -28,7 +28,8 @@ export function initRunners(reduce) {
   // 55 px wide there, and the full strips (8,500 px wide) were slow for a phone to redraw from on every step.
   const small = window.innerWidth < 768;
   const pick = (src) => (small ? src.replace('.webp', '-sm.webp') : src);
-  const loadPictures = () => els.forEach((el) => { if (el.dataset.bg) el.style.backgroundImage = `url(${pick(el.dataset.bg)})`; });
+  const strips = els.map((el) => el.querySelector('.runner__strip'));
+  const loadPictures = () => els.forEach((el, i) => { if (el.dataset.bg) strips[i].style.backgroundImage = `url(${pick(el.dataset.bg)})`; });
   const later = () => (window.requestIdleCallback ? requestIdleCallback(loadPictures, { timeout: 2000 }) : setTimeout(loadPictures, 300));
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
@@ -55,7 +56,7 @@ export function initRunners(reduce) {
       const frame = reduce ? r.offset : (Math.floor(travelled / PX_PER_FRAME) + r.offset) % FRAMES;
       if (frame !== shown[i]) {
         shown[i] = frame;
-        el.style.backgroundPositionX = `${(frame / (FRAMES - 1)) * 100}%`;
+        strips[i].style.transform = `translate3d(${(-frame * 100) / FRAMES}%, 0, 0)`; // percent of the strip's own width
       }
     });
   };

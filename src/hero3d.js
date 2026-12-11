@@ -12,8 +12,9 @@ export function initHero3d(reduce) {
   const slot = hero.querySelector('.bun-slot');
   if (reduce) return;
 
-  // scroll: tips back as the hero scrolls away
-  gsap.fromTo(hero, { '--s': 0 }, {
+  // scroll: tips back as the hero scrolls away. --s goes on the card itself and is registered as not inherited
+  // (main.css), so each scroll step restyles one element instead of everything inside the hero.
+  gsap.fromTo(hero.querySelector('.hero__panel'), { '--s': 0 }, {
     '--s': 1, ease: 'none',
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
   });

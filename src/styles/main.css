@@ -1,6 +1,9 @@
 @import './fonts.css';
 @import './tokens.css';
 
+/* hero scroll tilt (hero3d.js): not inherited, so changing it restyles only the card */
+@property --s { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -640,10 +643,16 @@ address { font-style: normal; margin: 1.5rem 0; }
 .runner {
   position: absolute; left: 0;
   width: clamp(55px, 8.5vw, 115px); aspect-ratio: var(--ar);
-  /* a strip of 30 run-cycle frames side by side; runners.js steps through them while the page scrolls */
-  background: 0 0 / 3000% 100% no-repeat; /* the image itself is set inline in index.html */
+  overflow: hidden; /* a window onto one frame of the strip inside */
   transform-origin: 50% 90%;
-  will-change: transform, background-position;
+  will-change: transform;
+}
+/* the 30 run-cycle frames side by side; runners.js slides the strip one frame at a time while the page scrolls.
+   Moving it with a transform (not background-position) means the graphics chip only shifts it: nothing is redrawn. */
+.runner__strip {
+  position: absolute; top: 0; left: 0; width: 3000%; height: 100%;
+  background: 0 0 / 100% 100% no-repeat; /* the image is set by runners.js */
+  will-change: transform;
 }
 .runner--1 { top: 12%; }
 .runner--2 { top: 42%; width: clamp(58px, 9vw, 122px); }
