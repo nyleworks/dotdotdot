@@ -22,10 +22,17 @@ export function initMotionToggle(reduce) {
   };
   btn?.addEventListener('click', () => {
     still = !still;
-    try { localStorage.setItem(KEY, still ? '1' : '0'); } catch { /* ignore */ }
+    saved = still ? '1' : '0';
+    try { localStorage.setItem(KEY, saved); } catch { /* ignore */ }
     apply();
   });
   apply();
+  // turning reduced motion on or off in the phone's settings mid-visit pauses or restarts the motion straight away
+  // (unless the visitor already chose with the button)
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+    if (saved !== null) return;
+    still = e.matches; apply();
+  });
 
   // .is-scrolling pauses the looping CSS decorations while the page moves (see main.css): frees the main thread
   // for the scroll-driven animations, which stuttered on phones with everything running at once

@@ -40,10 +40,11 @@ initSearch(lenis);
 initHeroSnap(lenis, reduce);
 
 // calm fade-up for text blocks and menu items: starts as soon as the block peeks in and is quick, so text is already
-// there by the time it is read, even on a fast phone flick
+// there by the time it is read, even on a fast phone flick. Opacity only (not autoAlpha's visibility: hidden), so links
+// and buttons in a block that hasn't faded in yet can still be reached with Tab and read by screen readers.
 gsap.utils.toArray('[data-fade]').forEach((el) => {
   gsap.from(el, {
-    autoAlpha: 0, y: reduce ? 0 : 16, duration: 0.45, ease: 'power2.out',
+    opacity: 0, y: reduce ? 0 : 16, duration: 0.45, ease: 'power2.out',
     scrollTrigger: { trigger: el, start: 'top bottom', once: true },
   });
 });
@@ -51,7 +52,15 @@ gsap.utils.toArray('[data-fade]').forEach((el) => {
 hero.ready.then(() => document.documentElement.classList.add('is-loaded'));
 // Re-measure every travel path when layout shifts without a window resize:
 // web fonts, lazy images, or a touch/mouse switch (arrows hide under `pointer: coarse`).
+// Waits until the layout has been still for 150 ms, so a burst of changes (several images arriving) re-measures once.
 let queued = 0;
-const refresh = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => ScrollTrigger.refresh()); };
+const refresh = () => { clearTimeout(queued); queued = setTimeout(() => ScrollTrigger.refresh(), 150); };
 new ResizeObserver(refresh).observe(document.body);
 matchMedia('(pointer: coarse)').addEventListener('change', refresh);
+
+// the hero's looping leaves only run while the hero is on screen
+new IntersectionObserver(([e]) => document.documentElement.classList.toggle('hero-off', !e.isIntersecting))
+  .observe(document.getElementById('hero'));
+
+// footer year stays current
+document.querySelectorAll('.year').forEach((el) => { el.textContent = new Date().getFullYear(); });

@@ -67,7 +67,7 @@ export function initHero(buns, reduce) {
   };
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
-  dotsEl.innerHTML = buns.map((b, i) => `<button type="button" aria-label="${b.name}" aria-current="${i === 0}"></button>`).join('');
+  dotsEl.innerHTML = buns.map((b, i) => `<button type="button" aria-label="${b.name}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
   const dots = [...dotsEl.children];
 
   /** Puts bun i into the real (interactive) bun; resolves once its pictures are decoded. */
@@ -88,7 +88,8 @@ export function initHero(buns, reduce) {
     nameEl.textContent = b.name;
     descEl.textContent = b.description;
     priceEl.textContent = b.price;
-    dots.forEach((d, j) => d.setAttribute('aria-current', j === i));
+    // only the chosen dot carries aria-current (screen readers read aria-current="false" as a state too)
+    dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     live.textContent = `${b.name}, ${i + 1} of ${n}`;
     return Promise.race([
       Promise.all([...bunEl.querySelectorAll('img')].map((im) => im.decode().catch(() => {}))),
