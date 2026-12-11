@@ -8,6 +8,11 @@
  *
  * Names, descriptions and prices below are placeholders: replace with the shop's own.
  */
+// smaller copies (480 and 720 px wide, made by scripts/bun-sizes.py) so phones don't download the 960 px originals
+export const srcset = (src) => `${src.replace('.webp', '-480.webp')} 480w, ${src.replace('.webp', '-720.webp')} 720w, ${src} 960w`;
+// a bun is about 74% of the screen on phones, never more than 480 px wide on bigger screens
+export const SIZES = '(min-width: 768px) 480px, 75vw';
+
 const bun = (slug, color, name, description, price, whole = `assets/buns/${slug}/whole.webp`) => ({
   slug, color, name, description, price, whole,
   clean: `assets/buns/${slug}/clean.webp`, // same bun without its floor shadow (scripts/bun-clean.py): shown once it leaves the hero

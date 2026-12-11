@@ -26,4 +26,14 @@ export function initMotionToggle(reduce) {
     apply();
   });
   apply();
+
+  // .is-scrolling pauses the looping CSS decorations while the page moves (see main.css): frees the main thread
+  // for the scroll-driven animations, which stuttered on phones with everything running at once
+  const root = document.documentElement;
+  let idle = 0;
+  addEventListener('scroll', () => {
+    if (!idle) root.classList.add('is-scrolling');
+    clearTimeout(idle);
+    idle = setTimeout(() => { idle = 0; root.classList.remove('is-scrolling'); }, 180);
+  }, { passive: true });
 }
