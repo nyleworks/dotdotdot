@@ -5,28 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>dot dot dot pastry — coffee &amp; fresh-baked buns in Kota Kinabalu</title>
   <meta name="description" content="dot dot dot pastry is a small coffee and pastry shop in Kota Kinabalu, Sabah. Milk buns, anko butter salt bread, croissants, nori buns and espresso, baked fresh daily.">
-  <!-- SITE URL: replace https://www.example.com with the real domain here, in public/robots.txt and public/sitemap.xml -->
-  <link rel="canonical" href="https://www.example.com/">
+  <!-- SITE URL: the GitHub Pages address for now. When the shop has its own domain, replace https://nyleworks.github.io/dotdotdot/ here, in public/robots.txt and public/sitemap.xml -->
+  <link rel="canonical" href="https://nyleworks.github.io/dotdotdot/">
   <meta name="theme-color" content="#F4F1EC">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dot dot dot pastry">
   <meta property="og:title" content="dot dot dot pastry — coffee &amp; buns in Kota Kinabalu">
   <meta property="og:description" content="Fresh buns and espresso, baked daily in Kota Kinabalu, Sabah.">
-  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:url" content="https://nyleworks.github.io/dotdotdot/">
   <meta property="og:locale" content="en_MY">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nyleworks.github.io/dotdotdot/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="a soft, glossy milk bun from dot dot dot pastry on a butter-yellow card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nyleworks.github.io/dotdotdot/og-image.jpg">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
     "name": "dot dot dot pastry",
-    "url": "https://www.example.com/",
+    "url": "https://nyleworks.github.io/dotdotdot/",
     "servesCuisine": ["Coffee", "Bakery", "Japanese pastry"],
-    "priceRange": "RM",
-    "hasMenu": "https://www.example.com/#menu",
+    "priceRange": "RM 4.50 – RM 13",
+    "image": "https://nyleworks.github.io/dotdotdot/og-image.jpg",
+    "hasMenu": "https://nyleworks.github.io/dotdotdot/#menu",
     "telephone": "+60 88-000 000",
     "address": {
       "@type": "PostalAddress",
@@ -95,10 +103,10 @@
 
   <main>
     <!-- 1 · hero: bun picker. A 2.5D card (src/hero3d.js) holding one plain-colour panel per bun, each with its name and text. -->
-    <section id="hero" class="hero" aria-labelledby="hero-title" style="--current:#EEDDB0">
+    <section id="hero" class="hero" aria-roledescription="carousel" aria-label="our buns" style="--current:#EEDDB0">
       <div class="hero__panel">
         <div class="hero__panels" aria-hidden="true"></div>
-        <img class="hero__leaves" src="assets/leaves.svg" alt="" aria-hidden="true" width="600" height="600">
+        <img class="hero__leaves" src="assets/leaves.webp" alt="" aria-hidden="true" width="440" height="440">
       </div>
       <h1 id="hero-title" class="hero__eyebrow">dot dot dot pastry · coffee &amp; buns in kota kinabalu</h1>
 
@@ -107,7 +115,7 @@
         <p class="hero__desc"><span class="hero__desc-text">soft, glossy hokkaido-style milk bread with a golden top.</span> <span class="hero__price">RM 4.50</span></p>
       </div>
 
-      <div class="hero__bun-layer" role="region" aria-roledescription="carousel" aria-label="our buns">
+      <div class="hero__bun-layer">
         <div class="bun-slot">
           <div class="travel">
             <div class="bun" data-slug="milk-bun">
@@ -140,9 +148,9 @@
         <p>pick one above, we'll box it for you. it tastes best with a cup of something warm.</p>
       </div>
       <div class="box">
-        <img class="box__back" src="assets/box/box-back.webp" alt="an open powder-blue pastry box with a butter-yellow lid and checked paper" width="880" height="968" loading="lazy">
+        <img class="box__back" src="assets/box/box-back.webp" alt="an open powder-blue pastry box with a butter-yellow lid and checked paper" width="880" height="968" fetchpriority="low" decoding="async">
         <div class="box__slot"></div>
-        <img class="box__front" src="assets/box/box-front.webp" alt="" width="880" height="968" loading="lazy">
+        <img class="box__front" src="assets/box/box-front.webp" alt="" width="880" height="968" fetchpriority="low" decoding="async">
       </div>
     </section>
 
@@ -214,37 +222,37 @@
       </div>
       <ul class="menu__list" data-fade>
         <li class="menu__item">
-          <img src="assets/buns/milk-bun/whole.webp" srcset="assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole.webp 960w" sizes="5rem" alt="milk bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/milk-bun/whole.webp" srcset="assets/buns/milk-bun/whole-240.webp 240w, assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole.webp 960w" sizes="5rem" alt="milk bun" width="960" height="768" loading="lazy">
           <div><h3>milk bun</h3><p>soft, glossy hokkaido-style milk bread.</p></div>
           <p class="menu__price">RM 4.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/salt-bread-anko-butter/whole.webp" srcset="assets/buns/salt-bread-anko-butter/whole-480.webp 480w, assets/buns/salt-bread-anko-butter/whole.webp 960w" sizes="5rem" alt="anko butter salt bread" width="960" height="768" loading="lazy">
+          <img src="assets/buns/salt-bread-anko-butter/whole.webp" srcset="assets/buns/salt-bread-anko-butter/whole-240.webp 240w, assets/buns/salt-bread-anko-butter/whole-480.webp 480w, assets/buns/salt-bread-anko-butter/whole.webp 960w" sizes="5rem" alt="anko butter salt bread" width="960" height="768" loading="lazy">
           <div><h3>anko butter salt bread</h3><p>salt bread, sweet red bean, cold butter.</p></div>
           <p class="menu__price">RM 7.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/croissant/stage-1.webp" srcset="assets/buns/croissant/stage-1-480.webp 480w, assets/buns/croissant/stage-1.webp 960w" sizes="5rem" alt="croissant" width="960" height="768" loading="lazy">
+          <img src="assets/buns/croissant/stage-1.webp" srcset="assets/buns/croissant/stage-1-240.webp 240w, assets/buns/croissant/stage-1-480.webp 480w, assets/buns/croissant/stage-1.webp 960w" sizes="5rem" alt="croissant" width="960" height="768" loading="lazy">
           <div><h3>croissant</h3><p>all-butter, laminated over three days.</p></div>
           <p class="menu__price">RM 7.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/pain-au-chocolat/whole.webp" srcset="assets/buns/pain-au-chocolat/whole-480.webp 480w, assets/buns/pain-au-chocolat/whole.webp 960w" sizes="5rem" alt="pain au chocolat" width="960" height="768" loading="lazy">
+          <img src="assets/buns/pain-au-chocolat/whole.webp" srcset="assets/buns/pain-au-chocolat/whole-240.webp 240w, assets/buns/pain-au-chocolat/whole-480.webp 480w, assets/buns/pain-au-chocolat/whole.webp 960w" sizes="5rem" alt="pain au chocolat" width="960" height="768" loading="lazy">
           <div><h3>pain au chocolat</h3><p>flaky layers around dark chocolate.</p></div>
           <p class="menu__price">RM 8.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/sausage-cheese-bun/whole.webp" srcset="assets/buns/sausage-cheese-bun/whole-480.webp 480w, assets/buns/sausage-cheese-bun/whole.webp 960w" sizes="5rem" alt="sausage cheese bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/sausage-cheese-bun/whole.webp" srcset="assets/buns/sausage-cheese-bun/whole-240.webp 240w, assets/buns/sausage-cheese-bun/whole-480.webp 480w, assets/buns/sausage-cheese-bun/whole.webp 960w" sizes="5rem" alt="sausage cheese bun" width="960" height="768" loading="lazy">
           <div><h3>sausage cheese bun</h3><p>smoky sausage, toasted cheese.</p></div>
           <p class="menu__price">RM 6.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/nori-bun/whole.webp" srcset="assets/buns/nori-bun/whole-480.webp 480w, assets/buns/nori-bun/whole.webp 960w" sizes="5rem" alt="nori bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/nori-bun/whole.webp" srcset="assets/buns/nori-bun/whole-240.webp 240w, assets/buns/nori-bun/whole-480.webp 480w, assets/buns/nori-bun/whole.webp 960w" sizes="5rem" alt="nori bun" width="960" height="768" loading="lazy">
           <div><h3>nori bun</h3><p>sweet-savoury glaze, toasted nori.</p></div>
           <p class="menu__price">RM 6.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/chocolate-salt-roll/whole.webp" srcset="assets/buns/chocolate-salt-roll/whole-480.webp 480w, assets/buns/chocolate-salt-roll/whole.webp 960w" sizes="5rem" alt="chocolate salt roll" width="960" height="768" loading="lazy">
+          <img src="assets/buns/chocolate-salt-roll/whole.webp" srcset="assets/buns/chocolate-salt-roll/whole-240.webp 240w, assets/buns/chocolate-salt-roll/whole-480.webp 480w, assets/buns/chocolate-salt-roll/whole.webp 960w" sizes="5rem" alt="chocolate salt roll" width="960" height="768" loading="lazy">
           <div><h3>chocolate salt roll</h3><p>cocoa dough, chocolate centre, sea salt.</p></div>
           <p class="menu__price">RM 7.00</p>
         </li>

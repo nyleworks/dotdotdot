@@ -61,6 +61,9 @@ dl, dd { margin: 0; }
 .loader span:nth-child(3) { animation-delay: .3s; }
 @keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-6px); } }
 .is-loaded .loader { opacity: 0; visibility: hidden; }
+/* safety net: if the script never arrives or fails, the dots clear by themselves after 3 s and the page shows as plain HTML */
+.loader { animation: loader-out .5s 3s forwards; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 .is-loaded .loader span { animation: none; } /* hidden dots would otherwise keep animating for the whole visit */
 
 /* ---------- logo (header + footer) ----------
@@ -108,8 +111,10 @@ dl, dd { margin: 0; }
   position: relative;
   height: 100svh; min-height: 34rem;
   touch-action: pan-y; /* browser keeps vertical scrolling; we get horizontal swipes */
-  user-select: none; -webkit-user-select: none;
+  user-select: none; -webkit-user-select: none; /* a mouse drag swipes instead of selecting */
 }
+/* on touch screens a swipe never selects, so the bun's name, text and price can be long-pressed and copied */
+@media (pointer: coarse) { .hero :is(.hero__eyebrow, .hero__text, .panel__text) { user-select: text; -webkit-user-select: text; } }
 @media (min-width: 768px) { .hero { --pw: .52; --bun-fill: .8; --name-size: clamp(2rem, 4.2vw, 3.75rem); } } /* long names stay on one line */
 @media (min-width: 1280px) { .hero { --pw: .5; } }
 
@@ -161,6 +166,8 @@ dl, dd { margin: 0; }
 .panel.is-active .panel__text, .panel.is-active .panel__desc { opacity: 1; }
 /* the real bun covers the current panel; hide its copy so nothing doubles up */
 .panel.is-current img { visibility: hidden; }
+/* the side panels' pictures get their address after the page loads (hero.js); until then don't draw a broken-image box */
+.panel img:not([src]) { visibility: hidden; }
 
 .hero__leaves {
   position: absolute; top: -10%; right: -14%; width: min(70vw, 640px);
@@ -221,7 +228,8 @@ dl, dd { margin: 0; }
 .hero.is-touched .hero__hint { opacity: 0; }
 .dots { display: flex; gap: .35rem; }
 .dots button {
-  width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer;
+  /* 44 px to tap, but laid out as 28 px (negative margins), so the dots keep their spacing */
+  width: 2.75rem; height: 2.75rem; margin: -.5rem; padding: 0; border: 0; background: none; cursor: pointer;
   display: grid; place-items: center;
 }
 .dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--espresso); transition: background-color .3s; }
@@ -272,6 +280,11 @@ dl, dd { margin: 0; }
   .socials { flex-direction: column; } /* in the hero (bottom left) and once stuck (top left) */
 }
 .socials :is(a, button) { width: 2.4rem; height: 2.4rem; }
+/* touch screens: buttons at least 44 px, the comfortable size for a finger */
+@media (pointer: coarse) {
+  .socials :is(a, button) { width: 2.75rem; height: 2.75rem; }
+  .nav a { min-height: 2.75rem; }
+}
 
 /* ---------- 2 · story + box ---------- */
 .story {
@@ -692,6 +705,9 @@ address { font-style: normal; margin: 1.5rem 0; }
 /* Safari draws SVG filters on the CPU: on iPhone, the pill lines keep their wobble but stop re-drawing through the
    three filters (line-boil), which re-ran the filter on every step */
 .is-ios :is(.nav a, .socials :is(a, button), .search)::after { animation-name: line-sway; }
+/* the hero's leaves only sway while the hero is on screen (src/main.js adds .hero-off) */
+.hero-off .hero__leaves { animation-play-state: paused; }
 .is-scrolling :is(.doodle, .sticker, .logo-hop__o, .hero__leaves),
 .is-scrolling :is(.nav a, .socials :is(a, button), .search)::after { animation-play-state: paused; }
 .is-still .is-found, .is-still .is-pop, .is-still .doodle-bit { animation-play-state: running !important; }
+.is-still .loader { animation-play-state: running !important; } /* the loader's safety net must run even with motion paused */
