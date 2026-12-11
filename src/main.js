@@ -60,8 +60,7 @@ initHeroSnap(lenis, reduce);
 
 // close the loading screen once everything has loaded (see preload.js; at most 10 s), then re-measure the page
 lenis?.stop();
-const bar = document.querySelector('.loader__bar');
-Promise.all([hero.ready, preloadAll((p) => bar?.style.setProperty('--p', p))]).then(() => {
+Promise.all([hero.ready, preloadAll()]).then(() => {
   const root = document.documentElement;
   root.classList.remove('is-preloading');
   root.classList.add('is-loaded');
