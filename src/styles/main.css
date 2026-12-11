@@ -680,6 +680,9 @@ address { font-style: normal; margin: 1.5rem 0; }
 /* While the page scrolls, the looping decorations hold still (src/motion.js adds .is-scrolling). Each running loop
    makes the browser redo style and layers for the whole page on every frame; on a phone that left too little time
    for the scroll-driven animations (runners, travelling bun, baking clips), which is what made them stutter. */
+/* Safari draws SVG filters on the CPU: on iPhone, the pill lines keep their wobble but stop re-drawing through the
+   three filters (line-boil), which re-ran the filter on every step */
+.is-ios :is(.nav a, .socials :is(a, button), .search)::after { animation-name: line-sway; }
 .is-scrolling :is(.doodle, .sticker, .logo-hop__o, .hero__leaves),
 .is-scrolling :is(.nav a, .socials :is(a, button), .search)::after { animation-play-state: paused; }
 .is-still .is-found, .is-still .is-pop, .is-still .doodle-bit { animation-play-state: running !important; }
