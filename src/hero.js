@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { croissantMarkup, mountCroissant } from './croissant.js';
+import { srcset, SIZES } from './data/buns.js';
 
 /**
  * Hero bun picker. A horizontal carousel that never touches page scroll:
@@ -34,7 +35,8 @@ export function initHero(buns, reduce) {
   const panelOf = buns.map((b, i) => {
     const el = document.createElement('div');
     el.className = 'panel'; el.style.setProperty('--c', b.color); el.dataset.i = i;
-    el.innerHTML = `<div class="panel__text"><p class="panel__name">${b.name}</p><p class="panel__desc">${b.description} <span class="panel__price">${b.price}</span></p></div><img src="${b.whole}" alt="" width="960" height="768"${i ? ' fetchpriority="low"' : ''} draggable="false">`;
+    el.innerHTML = `<div class="panel__text"><p class="panel__name">${b.name}</p><p class="panel__desc">${b.description} <span class="panel__price">${b.price}</span></p></div><img ${i ? 'data-' : ''}src="${b.whole}" sizes="${SIZES}" ${i ? 'data-' : ''}srcset="${srcset(b.whole)}" alt="" width="960" height="768" draggable="false">`;
+    // only the first panel's picture loads with the page; the rest wait for the load event (see warm below)
     return el;
   });
   let c = C; // DOM position of the centred panel
@@ -57,9 +59,13 @@ export function initHero(buns, reduce) {
   // decode every bun ahead of time, so swapping in the real bun after a slide is instant. The first bun comes
   // first; the other six follow at low priority once the page has loaded, so they never hold up the hero.
   const warm = (list) => list.forEach((b) => [b.whole, b.clean].forEach((src) => {
-    const im = new Image(); im.fetchPriority = 'low'; im.src = src; im.decode?.().catch(() => {});
+    const im = new Image(); im.fetchPriority = 'low'; im.sizes = SIZES; im.srcset = srcset(src); im.src = src; im.decode?.().catch(() => {});
   }));
-  if (document.readyState === 'complete') warm(buns.slice(1)); else addEventListener('load', () => warm(buns.slice(1)), { once: true });
+  const later = () => {
+    track.querySelectorAll('img[data-src]').forEach((img) => { img.srcset = img.dataset.srcset; img.src = img.dataset.src; img.removeAttribute('data-src'); });
+    warm(buns.slice(1));
+  };
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 
   dotsEl.innerHTML = buns.map((b, i) => `<button type="button" aria-label="${b.name}" aria-current="${i === 0}"></button>`).join('');
   const dots = [...dotsEl.children];
@@ -70,12 +76,12 @@ export function initHero(buns, reduce) {
     root.style.setProperty('--current', b.color);
     bunEl.dataset.slug = b.slug;
     cro?.destroy(); cro = null;
-    const clean = `<img class="bun__clean" src="${b.clean}" alt="" width="960" height="768" draggable="false">`;
+    const clean = `<img class="bun__clean" src="${b.clean}" sizes="${SIZES}" srcset="${srcset(b.clean)}" alt="" width="960" height="768" draggable="false">`;
     if (b.slug === 'croissant') {
       bunEl.innerHTML = clean + croissantMarkup(b.name);
       cro = mountCroissant(bunEl, seeInside, reduce);
     } else {
-      bunEl.innerHTML = clean + `<img class="bun__whole" src="${b.whole}" alt="${b.name}" width="960" height="768" draggable="false">`;
+      bunEl.innerHTML = clean + `<img class="bun__whole" src="${b.whole}" sizes="${SIZES}" srcset="${srcset(b.whole)}" alt="${b.name}" width="960" height="768" draggable="false">`;
     }
     seeInside.style.visibility = ''; // every bun shows the button; only the croissant's does something for now
     seeInside.setAttribute('aria-pressed', 'false'); seeInside.textContent = 'see inside';
@@ -185,10 +191,11 @@ export function initHero(buns, reduce) {
     else if (scrollY > 30 && cro.isOpen()) cro.close('fast');
   }, { passive: true });
 
-  // resolves when the first bun's images are decoded (drives the loader); never waits more than 2.5s
+  // resolves when the first bun's images are decoded (drives the loader); never waits more than 1s, so a slow
+  // phone connection sees the page (and the bun as soon as it arrives) instead of three dots
   const ready = Promise.race([
     Promise.all([...bunEl.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))),
-    new Promise((r) => setTimeout(r, 2500)),
+    new Promise((r) => setTimeout(r, 1000)),
   ]);
 
   return { ready };

@@ -43,16 +43,9 @@
   }
   </script>
 
-  <!-- fonts load without blocking first paint -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-    <style>.loader{display:none}</style>
-  </noscript>
-  <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/clean.webp" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/whole.webp" fetchpriority="high">
+  <noscript><style>.loader{display:none}</style></noscript>
+  <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/clean.webp" imagesrcset="assets/buns/milk-bun/clean-480.webp 480w, assets/buns/milk-bun/clean-720.webp 720w, assets/buns/milk-bun/clean.webp 960w" imagesizes="(min-width: 768px) 480px, 75vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/buns/milk-bun/whole.webp" imagesrcset="assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole-720.webp 720w, assets/buns/milk-bun/whole.webp 960w" imagesizes="(min-width: 768px) 480px, 75vw" fetchpriority="high">
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -118,8 +111,8 @@
         <div class="bun-slot">
           <div class="travel">
             <div class="bun" data-slug="milk-bun">
-              <img class="bun__clean" src="assets/buns/milk-bun/clean.webp" alt="" width="960" height="768" fetchpriority="high" draggable="false">
-              <img class="bun__whole" src="assets/buns/milk-bun/whole.webp" alt="milk bun" width="960" height="768" fetchpriority="high" draggable="false">
+              <img class="bun__clean" src="assets/buns/milk-bun/clean.webp" sizes="(min-width: 768px) 480px, 75vw" srcset="assets/buns/milk-bun/clean-480.webp 480w, assets/buns/milk-bun/clean-720.webp 720w, assets/buns/milk-bun/clean.webp 960w" alt="" width="960" height="768" fetchpriority="high" draggable="false">
+              <img class="bun__whole" src="assets/buns/milk-bun/whole.webp" sizes="(min-width: 768px) 480px, 75vw" srcset="assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole-720.webp 720w, assets/buns/milk-bun/whole.webp 960w" alt="milk bun" width="960" height="768" fetchpriority="high" draggable="false">
               
             </div>
           </div>
@@ -221,37 +214,37 @@
       </div>
       <ul class="menu__list" data-fade>
         <li class="menu__item">
-          <img src="assets/buns/milk-bun/whole.webp" alt="milk bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/milk-bun/whole.webp" srcset="assets/buns/milk-bun/whole-480.webp 480w, assets/buns/milk-bun/whole.webp 960w" sizes="5rem" alt="milk bun" width="960" height="768" loading="lazy">
           <div><h3>milk bun</h3><p>soft, glossy hokkaido-style milk bread.</p></div>
           <p class="menu__price">RM 4.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/salt-bread-anko-butter/whole.webp" alt="anko butter salt bread" width="960" height="768" loading="lazy">
+          <img src="assets/buns/salt-bread-anko-butter/whole.webp" srcset="assets/buns/salt-bread-anko-butter/whole-480.webp 480w, assets/buns/salt-bread-anko-butter/whole.webp 960w" sizes="5rem" alt="anko butter salt bread" width="960" height="768" loading="lazy">
           <div><h3>anko butter salt bread</h3><p>salt bread, sweet red bean, cold butter.</p></div>
           <p class="menu__price">RM 7.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/croissant/stage-1.webp" alt="croissant" width="960" height="768" loading="lazy">
+          <img src="assets/buns/croissant/stage-1.webp" srcset="assets/buns/croissant/stage-1-480.webp 480w, assets/buns/croissant/stage-1.webp 960w" sizes="5rem" alt="croissant" width="960" height="768" loading="lazy">
           <div><h3>croissant</h3><p>all-butter, laminated over three days.</p></div>
           <p class="menu__price">RM 7.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/pain-au-chocolat/whole.webp" alt="pain au chocolat" width="960" height="768" loading="lazy">
+          <img src="assets/buns/pain-au-chocolat/whole.webp" srcset="assets/buns/pain-au-chocolat/whole-480.webp 480w, assets/buns/pain-au-chocolat/whole.webp 960w" sizes="5rem" alt="pain au chocolat" width="960" height="768" loading="lazy">
           <div><h3>pain au chocolat</h3><p>flaky layers around dark chocolate.</p></div>
           <p class="menu__price">RM 8.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/sausage-cheese-bun/whole.webp" alt="sausage cheese bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/sausage-cheese-bun/whole.webp" srcset="assets/buns/sausage-cheese-bun/whole-480.webp 480w, assets/buns/sausage-cheese-bun/whole.webp 960w" sizes="5rem" alt="sausage cheese bun" width="960" height="768" loading="lazy">
           <div><h3>sausage cheese bun</h3><p>smoky sausage, toasted cheese.</p></div>
           <p class="menu__price">RM 6.50</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/nori-bun/whole.webp" alt="nori bun" width="960" height="768" loading="lazy">
+          <img src="assets/buns/nori-bun/whole.webp" srcset="assets/buns/nori-bun/whole-480.webp 480w, assets/buns/nori-bun/whole.webp 960w" sizes="5rem" alt="nori bun" width="960" height="768" loading="lazy">
           <div><h3>nori bun</h3><p>sweet-savoury glaze, toasted nori.</p></div>
           <p class="menu__price">RM 6.00</p>
         </li>
         <li class="menu__item">
-          <img src="assets/buns/chocolate-salt-roll/whole.webp" alt="chocolate salt roll" width="960" height="768" loading="lazy">
+          <img src="assets/buns/chocolate-salt-roll/whole.webp" srcset="assets/buns/chocolate-salt-roll/whole-480.webp 480w, assets/buns/chocolate-salt-roll/whole.webp 960w" sizes="5rem" alt="chocolate salt roll" width="960" height="768" loading="lazy">
           <div><h3>chocolate salt roll</h3><p>cocoa dough, chocolate centre, sea salt.</p></div>
           <p class="menu__price">RM 7.00</p>
         </li>

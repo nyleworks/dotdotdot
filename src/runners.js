@@ -35,11 +35,16 @@ export function initRunners(reduce) {
   let travelled = 0; // total scroll distance, both directions: drives the run cycle
   let lastScroll = window.scrollY;
 
+  // sizes are measured only on load and resize (ScrollTrigger refresh). Reading offsetWidth on every scroll frame,
+  // right after moving the previous runner, forced a full page layout three times per frame: the main cause of the
+  // stutter on phones.
+  let vw = window.innerWidth;
+  let widths = els.map((el) => el.offsetWidth);
+  const measure = () => { vw = window.innerWidth; widths = els.map((el) => el.offsetWidth); };
   const place = (p) => {
-    const vw = window.innerWidth;
     els.forEach((el, i) => {
       const r = RUNNERS[i];
-      const w = el.offsetWidth;
+      const w = widths[i];
       const span = vw + w; // from off the left edge to off the right edge
       const travel = reduce ? 0 : p * r.speed * vw;
       setX[i](gsap.utils.wrap(-w, vw, r.start * span - w + travel)); // wrap: off the right, back in on the left
@@ -62,7 +67,7 @@ export function initRunners(reduce) {
       }
       place(self.progress);
     },
-    onRefresh: (self) => { lastScroll = self.scroll(); place(self.progress); },
+    onRefresh: (self) => { measure(); lastScroll = self.scroll(); place(self.progress); },
   });
   place(0);
 }

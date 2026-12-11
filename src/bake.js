@@ -16,13 +16,19 @@ export function initBake(reduce) {
   const rows = [...deck.querySelectorAll('.bake__row')];
   const vids = [...deck.querySelectorAll('video')];
 
-  // the clips play while on screen, unless motion is paused (the pause button, or reduced motion): then the still poster shows
-  let onScreen = false;
-  const sync = () => vids.forEach((v) => {
-    if (onScreen && !isStill()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  // each clip plays only while it is on screen, unless motion is paused (the pause button, or reduced motion): then the
+  // still poster shows. Watching each clip on its own (not the whole deck) means one or two decode at a time instead of
+  // all four: decoding four videos at once while scrolling was the biggest cost behind the stutter on phones.
+  const visible = new Set();
+  let shown = rows.length; // rows 0..shown-1 are out from behind the row above (all of them without the slide)
+  const sync = () => vids.forEach((v, k) => {
+    if (k < shown && visible.has(v) && !isStill()) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   });
-  const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.05 });
-  io.observe(deck);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    sync();
+  }, { threshold: 0.2 });
+  vids.forEach((v) => io.observe(v));
   addEventListener('motionchange', sync);
 
   if (reduce || rows.length < 2) return; // reduced motion: the rows just sit in their column
@@ -44,8 +50,17 @@ export function initBake(reduce) {
     tl.fromTo(rows[k], { scale: 1 - k * 0.03, rotation: k % 2 ? 1.5 : -1.5 }, { scale: 1, rotation: 0 }, k - 1);
   }
 
+  // clips of rows still hidden behind the peeking row stay paused until the row in front of them starts to slide
+  const setShown = (progress) => {
+    const n = Math.min(rows.length, Math.floor(progress * (rows.length - 1) + 0.001) + 2);
+    if (n !== shown) { shown = n; sync(); }
+  };
+  setShown(0);
+
   ScrollTrigger.create({
     trigger: deck,
+    onUpdate: (self) => setShown(self.progress),
+    onRefresh: (self) => setShown(self.progress),
     start: 'top 18%',
     end: () => `+=${step() * (rows.length - 1)}`,
     animation: tl,
