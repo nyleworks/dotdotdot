@@ -37,12 +37,14 @@ The `.avif` files in this folder are from an older front-on box and are not used
 
 | File | What | Made by |
 |---|---|---|
-| `baking/*.mp4` + `.jpg` | the 4 "before sunrise" clips and their posters | the shop's baking clips |
+| `baking/*.mp4` + `.jpg` | the 4 baking clips and their posters | the shop's baking clips |
 | `runners/runner-N*.webp` | 3 background runners: still, run strip, phone strip (`-sm`) | `scripts/runners*.py`, `scripts/runners-small.py` |
 | `stickers/*.webp` | the 4 rocking stickers under bites and drinks | `scripts/sticker-cut.py` |
 | `doodles/beans.png`, `hearts.png` | doodles on the card corners | `scripts/doodle-cut.py` |
 | `logo*.png` | logo, and its word + three o's for the hopping logo | `scripts/logo-split.py` |
 | `shop.png` | shop drawing in the footer (used as a mask) | `scripts/shop-drawing.py` |
+| `map-480.webp`, `map-720.webp` | small map in the visit section (links to Google Maps) | user's map image, original in `reference/map-original/` |
+| `cat/cat-cup-240.webp`, `cat-cup-400.webp`, `cat-cup-still.webp` | cat-in-a-cup under the visit hours (animated; still frame when motion is paused) | user's gif, white background keyed out; original in `reference/cat-original/` |
 | `grid.svg` | wavy white gridlines on the page background | hand-made |
 | `leaves.webp` | soft leaf shadow in the hero (shown at 8% opacity) | pre-drawn blur, so the browser doesn't run an SVG blur |
 | `../og-image.jpg` | 1200×630 share image | screenshot of the hero |

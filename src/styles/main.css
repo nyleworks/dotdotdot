@@ -306,14 +306,9 @@ dl, dd { margin: 0; }
   padding: var(--section-y) var(--pad);
   max-width: 1200px; margin: 0 auto;
 }
-.story__head, .story__text { position: relative; z-index: 7; } /* text stays readable while the bun (z 5–7) drifts behind it */
+.story__head { position: relative; z-index: 7; } /* the heading stays readable while the bun (z 5–7) drifts behind it */
 .story__head { text-align: center; width: fit-content; max-width: 100%; }
 .story__head h2 { margin-bottom: .2em; font-size: clamp(2.1rem, 4.3vw, 3.2rem); } /* one line on desktop */
-/* no visible heading (user): the text takes the whole width, a size up */
-.story__text { width: 100%; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.7; color: var(--espresso); }
-@media (min-width: 768px) {
-  .story__text { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4.5rem); } /* the text spread across the section, two columns */
-}
 .box { position: relative; width: min(80vw, 380px); aspect-ratio: 880 / 968; order: -1; } /* centred, right under the hero bun, so it drops straight in */
 /* .box itself must stay transform-free (no stacking context): the bun (z 5) goes between back (z 4) and front (z 6).
    The landing wobble moves both layers with identical transforms (bunTravel.js), so they never come apart. */
@@ -427,7 +422,7 @@ dl, dd { margin: 0; }
 .label__title { font: 400 1.85rem/1.2 var(--font-head); color: var(--espresso); margin-bottom: 1rem; }
 .label dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; padding: .35rem 0; font-size: .92rem; }
 .label dt { color: var(--muted); }
-.label dd { color: var(--espresso); }
+.label dd { color: var(--espresso); text-transform: uppercase; letter-spacing: .03em; } /* roast details in capitals, like the bag label (user) */
 
 /* ---------- 5 · visit ---------- */
 .visit {
@@ -441,6 +436,16 @@ dl, dd { margin: 0; }
 address { font-style: normal; margin: 1.5rem 0; }
 .visit__info { position: relative; z-index: 7; }
 .visit__links { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* the little map (user: keep it small): a tilted snapshot with a wobbly blue edge, links to google maps */
+.visit__map { display: block; width: min(58vw, 260px); margin: .4rem 0 1.4rem; rotate: -1.2deg; transition: rotate .3s; }
+.visit__map img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 14px rgb(59 42 34 / .16)); } /* pale-blue sticker edge baked into the image, like the drink stickers */
+.visit__map:hover { rotate: 0deg; }
+/* the cat in a cup, under the hours (user's gif as an animated webp); a still frame when motion is paused */
+.visit__cat { position: relative; width: min(44vw, 220px); margin: .6rem 0 1rem .2rem; rotate: 2deg; } /* sits to the left (user) */
+.visit__cat img { display: block; width: 100%; height: auto; }
+.visit__cat-still { display: none !important; }
+.is-still .visit__cat-anim { display: none; }
+.is-still .visit__cat-still { display: block !important; }
 
 /* ---------- open sections ----------
    No section cards: the sections sit straight on the paper. Only texts and pills get a frame (below). */
@@ -460,15 +465,19 @@ address { font-style: normal; margin: 1.5rem 0; }
   .visit__info address { margin-top: 0; }
   .visit__info .hours > div { max-width: none; }
   .visit__links { grid-column: 2; }
-  .visit__info address { grid-column: 2; grid-row: 2; }
-  .visit__info .hours { grid-column: 1; grid-row: 2 / span 2; }
+  .visit__info address { grid-column: 2; }
+  .visit__info .hours { grid-column: 1; grid-row: 2; }
+  .visit__cat { grid-column: 1; grid-row: 2 / span 3; align-self: end; justify-self: start; width: 240px; margin: 0 0 .6rem .8rem; } /* near the bottom-left corner of the card, not quite in it (user) */
+  .visit__map { grid-column: 2; grid-row: 2; margin-top: 0; } /* map above the address */
+  .visit__info address { grid-row: 3; }
+  .visit__links { grid-row: 4; }
 }
 
-/* ---------- before sunrise: the baking clips (src/bake.js) ----------
+/* ---------- the baking clips (src/bake.js) ----------
    Rows (clip card + its text card on the right) in a column. bake.js starts every row after the first tucked
    behind the row above, peeking out under it, and slides them down into place as the page scrolls. */
 .bake { --ch: clamp(240px, 52svh, 460px); }
-.bake .section-head { margin: 0 auto clamp(1.4rem, 3vw, 2.4rem); }
+.bake .story__head { margin: 0 auto clamp(1.6rem, 3.5vw, 2.8rem); } /* the "baked fresh daily" heading sits right above the clip cards */
 .bake__deck { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: clamp(1.6rem, 4vw, 3rem); justify-content: center; }
 .bake__row { position: relative; display: grid; grid-template-columns: auto minmax(0, 25rem); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; will-change: transform; }
 .bake__row:nth-child(1) { z-index: 3; }
@@ -610,33 +619,31 @@ address { font-style: normal; margin: 1.5rem 0; }
    sliver of paper between (so even the white line reads). Both go through the same SVG displacement
    filter (#wobble-a/b/c in index.html), so neither is ever perfectly straight. The element itself only
    gets position + isolation, and none of these is an ancestor of the travelling bun. */
-.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
+.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
 .nav a, .socials :is(a, button), .see-inside, .btn, .menu__full {
   --ink: var(--ink-blue); --fill: var(--card-fill); --wob: url(#wobble-a); --tilt: -.6deg; --gap: 5px;
   --round: var(--wobble); --line: 2.5px;
   position: relative; isolation: isolate;
   background: none; border-color: transparent; box-shadow: none;
 }
-:is(.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
+:is(.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
 .nav a, .socials :is(a, button), .see-inside, .btn, .menu__full)::before,
-:is(.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
+:is(.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
 .nav a, .socials :is(a, button), .see-inside, .btn, .menu__full)::after {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   border-radius: var(--round); rotate: var(--tilt); filter: var(--wob);
 }
-:is(.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
+:is(.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
 .nav a, .socials :is(a, button), .see-inside, .btn, .menu__full)::before { inset: var(--gap); background: var(--fill); box-shadow: 0 14px 30px -22px rgb(59 42 34 / .35); transition: background-color .25s; }
-:is(.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
+:is(.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info,
 .nav a, .socials :is(a, button), .see-inside, .btn, .menu__full)::after { inset: 0; border: var(--line) solid var(--ink); }
 /* texts: snug padding inside the line */
 .story__head { padding: 1.3rem clamp(1.4rem, 4vw, 3rem) .9rem; }
-.story__text { padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.4rem, 3.5vw, 3rem) clamp(.5rem, 1.5vw, 1rem); }
 .section-head, .coffee__intro, .visit__info { padding: 1.5rem clamp(1.2rem, 3vw, 1.9rem) .7rem; }
 .section-head { width: fit-content; max-width: 34rem; margin-inline: auto; }
-.section-head p:last-child, .story__text p, .visit__info > :last-child { margin-bottom: .9rem; }
+.section-head p:last-child, .visit__info > :last-child { margin-bottom: .9rem; }
 /* white / yellow / blue, taking turns down the page */
 .story__head  { --ink: var(--ink-yellow); --wob: url(#wobble-b); --tilt: .6deg; }
-.story__text  { --ink: var(--ink-blue);   --wob: url(#wobble-a); --tilt: -.35deg; }
 .section-head { --ink: var(--ink-white);  --wob: url(#wobble-c); --tilt: -.7deg; }
 .menu__list   { --ink: var(--ink-yellow); --wob: url(#wobble-b); --tilt: .25deg; --gap: 6px; }
 .coffee__intro { --ink: var(--ink-white); --wob: url(#wobble-b); --tilt: .6deg; }
@@ -660,8 +667,8 @@ address { font-style: normal; margin: 1.5rem 0; }
 .visit__links .btn:nth-child(2) { --fill: var(--card-fill); --ink: var(--ink-yellow); --wob: url(#wobble-c); --tilt: -1.2deg; }
 .nav a:hover, .socials :is(a, button):hover, .see-inside:hover, .see-inside[aria-pressed="true"], .btn:hover { --fill: var(--espresso); background: none; }
 .nav a:focus-visible, .socials :is(a, button):focus-visible, .btn:focus-visible, .see-inside:focus-visible { outline-offset: 5px; }
-@media (prefers-contrast: more) { :is(.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label, .visit__info)::after { border-color: var(--espresso); } }
-.story__text h2, .visit__info h2 { margin-bottom: .45em; }
+@media (prefers-contrast: more) { :is(.story__head, .section-head, .menu__list, .coffee__intro, .label, .visit__info)::after { border-color: var(--espresso); } }
+.visit__info h2 { margin-bottom: .45em; }
 @media (min-width: 768px) {
   .story { gap: 2rem; }
 }

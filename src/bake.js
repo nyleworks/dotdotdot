@@ -4,7 +4,7 @@ import { isStill } from './motion.js';
 import { cssScroll, setRules, pageTop } from './cssScroll.js';
 
 /**
- * "before sunrise": four rows (clip card + text card) in a column. The first row sits on top.
+ * The morning bake, under the "baked fresh daily" heading: four rows (clip card + text card) in a column. The first row sits on top.
  * Rows 2 and 3 start tucked behind the row above, peeking out under it by a quarter. As the page
  * scrolls, row 2 slides down out from behind row 1 (carrying row 3 behind it), then row 3 slides
  * down out from behind row 2. Each slide is as long as the scroll, so the card coming out holds
