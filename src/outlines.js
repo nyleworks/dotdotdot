@@ -21,7 +21,7 @@ export function initOutlines() {
   document.body.append(scratch);
 
   // every element whose ::after is a wobbly line (main.css: the doodle cards and pills, the baking cards, the search bar)
-  const els = [...document.querySelectorAll(`.story__head, .story__text, .section-head, .menu__list, .coffee__intro, .label,
+  const els = [...document.querySelectorAll(`.story__head, .section-head, .menu__list, .coffee__intro, .label,
     .visit__info, .nav a, .socials a, .socials button, .see-inside, .btn, .menu__full, .bake__clip, .bake__text, .search`)];
   const seeds = new Map(els.map((el) => [el, [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28]]));
   const sizes = new Map();

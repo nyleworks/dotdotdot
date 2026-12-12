@@ -45,8 +45,7 @@
       "addressCountry": "MY"
     },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "08:00", "closes": "18:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "17:00" }
     ]
   }
   </script>
@@ -142,16 +141,8 @@
       <p class="sr-only" aria-live="polite"></p>
     </section>
 
-    <!-- 2 · story + the box that catches the bun -->
-    <section id="story" class="story" aria-labelledby="story-title">
-      <header class="story__head" data-fade>
-        <h2 id="story-title">baked fresh daily in kota kinabalu</h2>
-        <img class="doodle doodle--story" src="assets/doodles/hearts.png" alt="" aria-hidden="true" width="419" height="637" loading="lazy">
-      </header>
-      <div class="story__text" data-fade>
-        <p>every bun starts before sunrise: slow-proofed dough, local butter and eggs, and fillings we cook ourselves.</p>
-        <p>pick one above, we'll box it for you. it tastes best with a cup of something warm.</p>
-      </div>
+    <!-- 2 · the box that catches the bun (its heading now sits over the baking clips below) -->
+    <section id="story" class="story" aria-label="your bun, boxed">
       <div class="box">
         <img class="box__back" src="assets/box/box-back.webp" alt="an open powder-blue pastry box with a butter-yellow lid and checked paper" width="880" height="968" fetchpriority="low" decoding="async">
         <div class="box__slot"></div>
@@ -161,9 +152,10 @@
 
     <!-- the morning bake (src/bake.js): four clip cards, each with its text card on its right. The first sits on top;
          as the page scrolls each next one slides down out from behind the one above it -->
-    <section id="bake" class="bake" aria-labelledby="bake-title">
-      <header class="section-head">
-        <h2 id="bake-title">before sunrise</h2>
+    <section id="bake" class="bake" aria-labelledby="story-title">
+      <header class="story__head" data-fade>
+        <h2 id="story-title">baked fresh daily in kota kinabalu</h2>
+        <img class="doodle doodle--story" src="assets/doodles/hearts.png" alt="" aria-hidden="true" width="419" height="637" loading="lazy">
       </header>
       <ol class="bake__deck">
           <li class="bake__row">
@@ -172,7 +164,7 @@
             </figure>
             <article class="bake__text">
               <h3>egg wash</h3>
-              <p>before the doors open, every croissant gets a soft coat of egg wash, so it bakes up golden and glossy.</p>
+              <p>brushed on for a golden shine.</p>
             </article>
           </li>
           <li class="bake__row">
@@ -181,7 +173,7 @@
             </figure>
             <article class="bake__text">
               <h3>into the oven</h3>
-              <p>then into the oven: the layers puff, crackle and turn deep brown while the kitchen fills with the smell of butter.</p>
+              <p>layers puff up, butter fills the air.</p>
             </article>
           </li>
           <li class="bake__row">
@@ -190,7 +182,7 @@
             </figure>
             <article class="bake__text">
               <h3>golden and glossy</h3>
-              <p>out of the oven and still warm: shiny, crackly and golden all over, piled up and ready for the counter.</p>
+              <p>warm, crackly, ready for you.</p>
             </article>
           </li>
           <li class="bake__row">
@@ -199,7 +191,7 @@
             </figure>
             <article class="bake__text">
               <h3>the first bite</h3>
-              <p>break one open and it's all honeycomb layers, crisp outside and soft inside, around a warm dark chocolate centre.</p>
+              <p>flaky layers, warm chocolate.</p>
             </article>
           </li>
       </ol>
@@ -308,32 +300,16 @@
             <div><h3>mocha</h3><p>espresso, dark chocolate, milk.</p></div>
             <p class="menu__price">RM 13</p>
           </li>
-          <li class="menu__item menu__item--drink">
-            <div><h3>iced long black</h3><p>espresso over ice and cold water.</p></div>
-            <p class="menu__price">RM 10</p>
-          </li>
-          <li class="menu__item menu__item--drink">
-            <div><h3>iced latte</h3><p>espresso, cold milk, lots of ice.</p></div>
-            <p class="menu__price">RM 12</p>
-          </li>
-          <li class="menu__item menu__item--drink">
-            <div><h3>cold brew</h3><p>steeped for 18 hours, smooth and bright.</p></div>
-            <p class="menu__price">RM 12</p>
-          </li>
-          <li class="menu__item menu__item--drink">
-            <div><h3>matcha latte</h3><p>stone-ground matcha, steamed milk.</p></div>
-            <p class="menu__price">RM 13</p>
-          </li>
           <!-- TODO: point this at the full drinks menu once there is one -->
           <li class="menu__more"><a class="menu__full" href="#coffee">all drinks</a></li>
         </ul>
         <div class="label" data-fade>
           <p class="label__title">espresso roast</p>
           <dl>
-            <div><dt>origin</dt><dd>ranau, sabah &amp; minas gerais, brazil</dd></div>
-            <div><dt>process</dt><dd>washed &amp; natural</dd></div>
-            <div><dt>varietal</dt><dd>catimor, yellow bourbon</dd></div>
-            <div><dt>tasting notes</dt><dd>brown sugar, cocoa, red apple</dd></div>
+            <div><dt>origin</dt><dd>ethiopia sidama g2<br>colombia santa monica</dd></div>
+            <div><dt>process</dt><dd>natural<br>honey wine yeast peach maceration</dd></div>
+            <div><dt>varietal</dt><dd>74110, 74158<br>pink bourbon</dd></div>
+            <div><dt>tasting notes</dt><dd>peach oolong milk tea, peach, berries</dd></div>
           </dl>
         </div>
       </div>
@@ -344,10 +320,17 @@
       <div class="visit__info" data-fade>
         <h2 id="visit-title">visit</h2>
         <dl class="hours">
-          <div><dt>tue – fri</dt><dd>8am – 5pm</dd></div>
-          <div><dt>sat – sun</dt><dd>8am – 6pm</dd></div>
-          <div><dt>mon</dt><dd>closed</dd></div>
+          <div><dt>wed – sun</dt><dd>10am – 5pm</dd></div>
+          <div><dt>mon – tue</dt><dd>closed</dd></div>
         </dl>
+        <!-- the user's cat-in-a-cup (animated); the still frame shows when motion is paused -->
+        <div class="visit__cat" aria-hidden="true">
+          <img class="visit__cat-anim" src="assets/cat/cat-cup-240.webp" srcset="assets/cat/cat-cup-240.webp 240w, assets/cat/cat-cup-400.webp 400w" sizes="(min-width: 768px) 240px, 44vw" alt="" width="240" height="204" loading="lazy" decoding="async">
+          <img class="visit__cat-still" src="assets/cat/cat-cup-still.webp" alt="" width="400" height="340" loading="lazy" decoding="async">
+        </div>
+        <a class="visit__map" href="https://www.google.com/maps/search/?api=1&amp;query=Ground+Floor+No.+12+Lorong+Dewan+Jalan+Dewan+88000+Kota+Kinabalu+Sabah" target="_blank" rel="noopener" aria-label="map: dotdotdot near gaya street and signal hill, kota kinabalu (opens google maps)">
+          <img src="assets/map-480.webp" srcset="assets/map-480.webp 480w, assets/map-720.webp 720w" sizes="(min-width: 768px) 260px, 58vw" alt="a small map of central kota kinabalu with the dotdotdot café pin near gaya street, below signal hill" width="480" height="415" loading="lazy" decoding="async">
+        </a>
         <address>
           ground floor, no. 12, lorong dewan,<br>
           jalan dewan, 88000 kota kinabalu, sabah<br>
